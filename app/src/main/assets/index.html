@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Stratagem Command</title>
+<style>
+:root{--bg:#090d0c;--panel:#111817;--panel2:#19211e;--line:#586257;--yellow:#f2d34e;--yellow2:#bca83c;--white:#e6e8dd;--muted:#929b8e;--red:#d65a43;--green:#9cb58b}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--white);font-family:"Arial Narrow",Arial,sans-serif;letter-spacing:.04em}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(255,255,255,.035) 4px),linear-gradient(135deg,transparent 45%,rgba(242,211,78,.06) 45.2%,transparent 45.5%)}
+#app{height:100dvh;display:flex;flex-direction:column;padding:10px 14px 12px;gap:9px;max-width:1400px;margin:auto}
+header{height:48px;flex:none;display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid var(--yellow);padding:0 8px 7px;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}.insignia{width:30px;height:30px;border:2px solid var(--yellow);transform:rotate(45deg);display:grid;place-items:center;color:var(--yellow);font-weight:900;font-size:17px}.insignia span{transform:rotate(-45deg)}
+.brand strong{font-size:clamp(14px,2.4vw,22px);letter-spacing:.12em;color:var(--yellow);white-space:nowrap}.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:.22em;margin-top:2px}
+.status{font-size:10px;color:var(--green);letter-spacing:.15em;text-align:right;white-space:nowrap}.status b{color:var(--yellow)}
+nav{display:flex;gap:6px;flex:none}
+.tab{background:transparent;border:1px solid var(--line);color:var(--muted);padding:7px 14px;font-weight:800;font-size:11px;letter-spacing:.12em;clip-path:polygon(0 0,100% 0,100% 75%,92% 100%,0 100%)}
+.tab.active{background:var(--yellow);border-color:var(--yellow);color:#101411}
+main{min-height:0;flex:1;display:grid;grid-template-columns:minmax(170px,24%) 1fr;gap:10px}
+.panel{background:linear-gradient(145deg,rgba(27,37,32,.96),rgba(12,17,16,.98));border:1px solid var(--line);position:relative;min-height:0}
+.panel:after{content:"";position:absolute;right:0;top:0;width:22px;height:3px;background:var(--yellow)}
+.listPanel{display:flex;flex-direction:column;padding:10px;gap:8px}.eyebrow{font-size:10px;color:var(--yellow);letter-spacing:.18em;font-weight:900}.list{overflow:auto;display:flex;flex-direction:column;gap:5px;min-height:0}
+.entry{border:1px solid #3e4b42;background:#121a17;color:var(--white);padding:8px;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:11px;min-height:37px}
+.entry.active{border-color:var(--yellow);background:#2a2a1b;color:var(--yellow)}.entry small{color:var(--muted);font-size:9px}
+.add{margin-top:auto;background:transparent;color:var(--yellow);border:1px dashed var(--yellow2);padding:9px;font-weight:900;letter-spacing:.12em}
+.work{padding:10px 12px;display:grid;grid-template-columns:minmax(180px,1fr) minmax(190px, .95fr);gap:12px;min-height:0}
+.leftWork{display:flex;flex-direction:column;min-height:0;gap:9px}.titleRow{display:flex;justify-content:space-between;align-items:center;gap:8px}.titleRow h1{font-size:clamp(14px,2vw,21px);margin:0;color:var(--yellow);letter-spacing:.12em}.micro{font-size:9px;color:var(--muted);letter-spacing:.14em}
+.seq{display:flex;align-items:center;gap:5px;min-height:43px;border:1px solid #526052;background:#080d0c;padding:6px;overflow:hidden}
+.slot{height:29px;min-width:27px;flex:1;max-width:44px;border:1px solid #354139;display:grid;place-items:center;color:#667267;font-size:19px;font-weight:900}
+.slot.filled{color:var(--yellow);border-color:var(--yellow);background:#252719;text-shadow:0 0 8px #cdbd45}
+.seqLabel{font-size:9px;color:var(--muted);white-space:nowrap}
+.padArea{display:grid;grid-template-columns:1fr 1fr;align-items:center;justify-items:center;gap:8px;flex:1;min-height:0}
+.pad{display:grid;grid-template-columns:repeat(3,minmax(47px,1fr));grid-template-rows:repeat(2,minmax(47px,1fr));gap:7px;width:min(100%,310px);height:min(100%,190px);min-height:116px}
+.arrow{border:2px solid #65705e;background:linear-gradient(180deg,#27312a,#111916);color:var(--yellow);font-size:clamp(28px,5.4vw,48px);font-weight:900;display:grid;place-items:center;box-shadow:inset 0 0 0 2px #111713,0 3px 0 #050807;touch-action:manipulation}
+.arrow:active{background:var(--yellow);color:#101511;transform:translateY(2px);box-shadow:none}
+.arrow.up{grid-column:2;grid-row:1}.arrow.left{grid-column:1;grid-row:2}.arrow.down{grid-column:2;grid-row:2}.arrow.right{grid-column:3;grid-row:2}
+.padHint{font-size:9px;color:var(--muted);line-height:1.7;letter-spacing:.12em;text-align:center}
+.actions{display:flex;gap:6px}.action{border:1px solid var(--line);background:#18211d;color:var(--white);padding:8px 11px;font-size:10px;font-weight:900;letter-spacing:.1em}.action.primary{background:var(--yellow);border-color:var(--yellow);color:#111611}
+.rightWork{display:flex;flex-direction:column;gap:8px;min-height:0}
+.target{border:1px solid #485448;background:#0a100e;padding:10px;flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;min-height:0}
+.target .code{font-size:9px;color:var(--muted);letter-spacing:.2em}.target h2{font-size:clamp(17px,2.7vw,27px);color:var(--yellow);margin:7px 0 3px;letter-spacing:.1em}.target p{font-size:10px;color:var(--muted);margin:0}
+.bigArrow{font-size:clamp(24px,4vw,40px);color:var(--yellow);letter-spacing:.12em;margin-top:8px}
+.alert{min-height:34px;border:1px solid #5b654e;color:var(--green);display:flex;align-items:center;justify-content:center;font-size:10px;letter-spacing:.14em;padding:6px;text-align:center}
+footer{height:16px;flex:none;display:flex;justify-content:space-between;align-items:center;color:#69756a;font-size:8px;letter-spacing:.16em}
+.modal{position:fixed;inset:0;background:#000c;display:none;place-items:center;padding:14px;z-index:5}.modal.show{display:grid}.dialog{width:min(500px,95vw);background:#121a17;border:2px solid var(--yellow);padding:15px;box-shadow:0 0 30px #000}.dialog h2{color:var(--yellow);font-size:17px;margin:0 0 12px;letter-spacing:.12em}
+label{display:block;font-size:9px;color:var(--muted);margin:8px 0 4px;letter-spacing:.14em}input,select{width:100%;background:#070c0a;border:1px solid #536052;color:var(--white);padding:10px;font-size:13px}
+.modalPad{display:flex;gap:5px;margin:7px 0}.mini{flex:1;background:#202a24;border:1px solid #64705e;color:var(--yellow);font-size:22px;padding:6px}.dialogActions{display:flex;justify-content:flex-end;gap:7px;margin-top:12px}
+@media(max-height:360px){#app{padding:6px 9px;gap:5px}header{height:37px;padding-bottom:4px}.work{padding:7px;gap:7px}.listPanel{padding:7px}.pad{height:min(100%,150px);min-height:100px}.arrow{font-size:30px}.seq{min-height:35px}.slot{height:23px}.entry{min-height:30px;padding:5px}}
+</style></head>
+<body>
+<div id="app">
+<header>
+ <div class="brand"><div class="insignia"><span>✦</span></div><div><strong>STRATAGEM COMMAND</strong><small>SUPER EARTH // FIELD TERMINAL</small></div></div>
+ <nav><button class="tab active" id="inputTab">INPUT</button><button class="tab" id="manageTab">ARMORY</button></nav>
+ <div class="status">● SYSTEM ONLINE<br><b>DEMOCRACY PROTECTS</b></div>
+</header>
+<main>
+ <section class="panel listPanel">
+  <div class="eyebrow" id="listHeading">AVAILABLE STRATAGEMS</div>
+  <div class="list" id="entries"></div>
+  <button class="add" id="addBtn">＋ ADD STRATAGEM</button>
+ </section>
+ <section class="panel work">
+  <div class="leftWork">
+   <div class="titleRow"><h1 id="modeTitle">STRATAGEM INPUT</h1><span class="micro">DIRECTIONAL SEQUENCE</span></div>
+   <div class="seq" id="sequence"><span class="seqLabel">ENTER CODE</span></div>
+   <div class="padArea">
+    <div class="pad">
+     <button class="arrow up" data-dir="U" aria-label="Up">↑</button>
+     <button class="arrow left" data-dir="L" aria-label="Left">←</button>
+     <button class="arrow down" data-dir="D" aria-label="Down">↓</button>
+     <button class="arrow right" data-dir="R" aria-label="Right">→</button>
+    </div>
+    <div class="padHint">TAP THE ARROWS<br>IN THE CORRECT ORDER<br><br>BACKSPACE: REMOVE LAST<br>RESET: CLEAR SEQUENCE</div>
+   </div>
+   <div class="actions"><button class="action" id="undoBtn">⌫ UNDO</button><button class="action" id="clearBtn">↺ RESET</button><button class="action primary" id="testBtn">CHECK CODE</button></div>
+  </div>
+  <div class="rightWork">
+   <div class="titleRow"><span class="eyebrow">TARGET IDENTIFICATION</span><span class="micro" id="count">0 SAVED</span></div>
+   <div class="target"><div class="code">AWAITING INPUT // SECTOR 01</div><h2 id="targetName">NO TARGET SELECTED</h2><p id="targetCategory">Enter a saved sequence to identify stratagem</p><div class="bigArrow" id="targetCode">↑ ↓ ← →</div></div>
+   <div class="alert" id="alert">READY FOR DEPLOYMENT — ENTER STRATAGEM CODE</div>
+  </div>
+ </section>
+</main>
+<footer><span>SEAF TACTICAL NETWORK // LOCAL DEVICE STORAGE</span><span>CLASSIFIED // HELLDIVER ACCESS</span></footer>
+</div>
+<div class="modal" id="modal"><div class="dialog">
+ <h2>REGISTER STRATAGEM</h2>
+ <label>STRATAGEM DESIGNATION</label><input id="nameInput" maxlength="36" placeholder="e.g. Orbital Precision Strike">
+ <label>CATEGORY</label><input id="catInput" maxlength="24" placeholder="e.g. ORBITAL / SUPPORT / DEFENSE">
+ <label>CODE SEQUENCE — TAP DIRECTIONS</label><div class="modalPad"><button class="mini" data-add="U">↑</button><button class="mini" data-add="D">↓</button><button class="mini" data-add="L">←</button><button class="mini" data-add="R">→</button><button class="mini" id="modalUndo">⌫</button><button class="mini" id="modalClear">↺</button></div>
+ <div class="seq" id="editSequence"><span class="seqLabel">NO DIRECTIONS ADDED</span></div>
+ <div class="dialogActions"><button class="action" id="cancelBtn">CANCEL</button><button class="action primary" id="saveBtn">SAVE STRATAGEM</button></div>
+</div></div>
+<script>
+const $=id=>document.getElementById(id), glyph={U:"↑",D:"↓",L:"←",R:"→"};
+let items=JSON.parse(localStorage.getItem("stratagems_v2")||"[]"), current=[], edit=[], selected=null, mode="input";
+function persist(){localStorage.setItem("stratagems_v2",JSON.stringify(items));renderList()}
+function renderList(){ $("entries").innerHTML=""; items.forEach((it,i)=>{let b=document.createElement("button");b.className="entry"+(selected===i?" active":"");b.innerHTML=`<span>${escapeHtml(it.name)}<br><small>${escapeHtml(it.category||"UNCLASSIFIED")} · ${it.code.length} INPUTS</small></span><span>›</span>`;b.onclick=()=>{selected=i;renderList();$("targetName").textContent=it.name.toUpperCase();$("targetCategory").textContent=it.category||"STRATAGEM REGISTERED";$("targetCode").textContent=it.code.map(x=>glyph[x]).join(" ");$("alert").textContent="TARGET SELECTED — ENTER ITS CODE"};$("entries").appendChild(b)});$("count").textContent=items.length+" SAVED";if(!items.length){$("entries").innerHTML='<div class="micro">NO STRATAGEMS REGISTERED.<br>ADD YOUR FIRST FIELD CODE.</div>'}}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function drawSeq(el,arr){el.innerHTML=arr.length?arr.map(x=>`<span class="slot filled">${glyph[x]}</span>`).join(""):'<span class="seqLabel">ENTER CODE</span>'}
+function addCurrent(d){if(current.length>=12)return;current.push(d);drawSeq($("sequence"),current);check(false)}
+function check(show=true){let match=items.find(it=>it.code.join("")===current.join(""));if(match){$("targetName").textContent=match.name.toUpperCase();$("targetCategory").textContent=match.category||"STRATAGEM IDENTIFIED";$("targetCode").textContent=match.code.map(x=>glyph[x]).join(" ");$("alert").textContent="✓ STRATAGEM IDENTIFIED — "+match.name.toUpperCase();$("alert").style.color="var(--yellow)";if(navigator.vibrate)navigator.vibrate([80,40,120]);return true}if(show){$("alert").textContent="NO MATCH — VERIFY DIRECTIONAL SEQUENCE";$("alert").style.color="var(--red)"}return false}
+document.querySelectorAll(".arrow").forEach(b=>b.onclick=()=>addCurrent(b.dataset.dir));
+$("undoBtn").onclick=()=>{current.pop();drawSeq($("sequence"),current);$("alert").textContent="LAST INPUT REMOVED"};
+$("clearBtn").onclick=()=>{current=[];drawSeq($("sequence"),current);$("alert").textContent="INPUT CLEARED";$("alert").style.color="var(--green)"};
+$("testBtn").onclick=()=>check(true);
+function showModal(){edit=[];$("nameInput").value="";$("catInput").value="";drawSeq($("editSequence"),edit);$("modal").classList.add("show")}
+$("addBtn").onclick=showModal;$("cancelBtn").onclick=()=>$("modal").classList.remove("show");
+document.querySelectorAll("[data-add]").forEach(b=>b.onclick=()=>{if(edit.length<12)edit.push(b.dataset.add);drawSeq($("editSequence"),edit)});
+$("modalUndo").onclick=()=>{edit.pop();drawSeq($("editSequence"),edit)};$("modalClear").onclick=()=>{edit=[];drawSeq($("editSequence"),edit)};
+$("saveBtn").onclick=()=>{let name=$("nameInput").value.trim(),category=$("catInput").value.trim();if(!name||!edit.length){$("alert").textContent="DESIGNATION AND CODE REQUIRED";return}let exists=items.findIndex(x=>x.name.toLowerCase()===name.toLowerCase());let entry={name,category,code:[...edit]};if(exists>=0)items[exists]=entry;else items.push(entry);persist();$("modal").classList.remove("show");$("alert").textContent="STRATAGEM REGISTERED — "+name.toUpperCase();$("alert").style.color="var(--green)"};
+$("inputTab").onclick=()=>{mode="input";$("inputTab").classList.add("active");$("manageTab").classList.remove("active");$("modeTitle").textContent="STRATAGEM INPUT";$("listHeading").textContent="AVAILABLE STRATAGEMS";$("addBtn").style.display="block"};
+$("manageTab").onclick=()=>{mode="manage";$("manageTab").classList.add("active");$("inputTab").classList.remove("active");$("modeTitle").textContent="ARMORY REGISTER";$("listHeading").textContent="REGISTERED CODES";$("addBtn").style.display="block";$("alert").textContent="SELECT A STRATAGEM TO REVIEW ITS CODE"};
+document.addEventListener("keydown",e=>{let map={ArrowUp:"U",ArrowDown:"D",ArrowLeft:"L",ArrowRight:"R"};if(map[e.key]){e.preventDefault();addCurrent(map[e.key])}else if(e.key==="Backspace"){current.pop();drawSeq($("sequence"),current)}else if(e.key==="Escape"){$("modal").classList.remove("show")}});
+renderList();drawSeq($("sequence"),current);
+</script></body></html>
